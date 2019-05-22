@@ -1,14 +1,14 @@
 # Getting Started
 
 1. [Installation and Initialization](Home)
-4. [Deep Links](Deep-Links)
-4. [Universal Links](Universal-Links)
+2. [Deep Links](Deep-Links)
+3. [Universal Links](Universal-Links)
 4. [Syncing Data](Syncing-Data)
-4. [Location](Location)
-2. [APNS Setup](APNS-Setup)
-3. [Push Notifications](Push-Notifications)
-5. [Notification Center](Notification-Center)
-7. [User Info](User-Info)
+5. [Location](Location)
+6. [APNS Setup](APNS-Setup)
+7. [Push Notifications](Push-Notifications)
+8. [Notification Center](Notification-Center)
+9. [User Info](User-Info)
 
 # Testing & Validation
 

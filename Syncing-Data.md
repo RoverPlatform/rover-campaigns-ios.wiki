@@ -1,23 +1,3 @@
----
-title: Syncing Data
-permalink: /v2/ios/syncing-data/
-layout: guide
-version: v2
-category: ios
-required_modules:
-  - RoverFoundation
-  - RoverData
-tertiary_navigation:
-  - name: Foreground Syncing
-    anchor: foreground-syncing
-  - name: Background App Refresh
-    anchor: background-app-refresh
-  - name: Remote Notifications
-    anchor: remote-notifications
----
-
-# Syncing Data
-
 Syncing data from Rover's servers&mdash;such as geofence regions to monitor and notifications to display in the Notification Center&mdash;is done through the `SyncCoordinator` service. You can control when your app performs a sync. The recommended approach is to perform a sync every time your app enters the foreground as well as periodically in the background.
 
 ---

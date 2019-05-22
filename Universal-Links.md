@@ -53,7 +53,7 @@ To find your App ID Prefix, sign-in to the [Apple Developer Centre](https://deve
 
 Click on "App IDs" in the sidebar, and find your App ID in the list.
 
-[[/assets/universal-links/app-ids.jpgrl|App IDs]]
+[[/assets/universal-links/app-ids.jpg|App IDs]]
 
 Click on your App ID and you will see a value labelled "Prefix".
 
