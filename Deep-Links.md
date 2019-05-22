@@ -10,7 +10,7 @@ A list of all the deep links supported by each module can be found in the Module
 
 Each Rover account has a unique URL scheme that is used to construct Rover deep link URLs that map to _your_ application. You can find the URL scheme assigned to your Rover account in the [Rover Settings](https://app.rover.io/settings) app.
 
-![Settings App]({{ "/assets/v2/ios/deep-links/settings-app.jpg" | absolute_url }})
+[[/assets/deep-links/settings-app.jpg|Settings App]]
 
 The Rover SDK needs to know the URL scheme associated with your account. When you initialize Rover, set the `urlSchemes` property of the `UIAssembler` to include the URL scheme found in the Settings app.
 
@@ -38,15 +38,15 @@ Select your app's `info.plist` from the project navigator and click the plus (+)
 
 Now click the triangle icon beside the "URL types" property you just created to expand the array. Click the same triangle icon next to "Item 0" to expose the "URL identifier" property. In the value column enter a unique name for your scheme. A suggested convention is to append "rover" to the reverse of your domain. E.g. "com.example.rover".
 
-![url-identifier]({{ "/assets/v2/ios/deep-links/url-identifier.jpg" | absolute_url }})
+[[/assets/deep-links/url-identifier.jpg|URL Identifier]]
 
 Next click the plus (+) icon next to the "Item 0" row to add a new property to it and name it "URL Schemes".
 
-![URL Schemes]({{ "/assets/v2/ios/deep-links/url-schemes.jpg" | absolute_url }})
+[[/assets/deep-links/url-schemes.jpg|URL Schemes]]
 
 Finally, click the triangle icon beside the "URL Schemes" property you just created to expose the "Item 0" row in the array and paste the value of the URL scheme assigned to your Rover account that you found in the Rover Settings app.
 
-![rv-myapp]({{ "/assets/v2/ios/deep-links/rv-myapp.jpg" | absolute_url }})
+[[/assets/deep-links/rv-myapp.jpg|URL Schemes]]
 
 ----
 

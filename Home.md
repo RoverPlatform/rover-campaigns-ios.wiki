@@ -41,11 +41,6 @@ end
 
 There are various reasons why you may not want to include all the Rover frameworks in your project. For example, you may wish to omit the `RoverBluetooth` module to avoid your application having a dependency on [CoreBluetooth](https://developer.apple.com/documentation/corebluetooth?changes=_5).
 
-<p class="read-more">
-    {% include icons/book.svg %}
-    Each of the modules&mdash;including their dependent system frameworks&mdash; is described in the <a href="{{ site.baseurl }}{% link v2/ios/modules/overview.md %}">Modules</a> section.
-</p>
-
 Cocoapods will compile all the subspecs you've included into a single framework named `RoverKit`. This means anywhere you want to use functionality from the Rover SDK you only need a single important statement, regardless of the module the functionality is defined in.
 
 ```swift
@@ -84,14 +79,11 @@ import RoverDebug
 
 The shared Rover instance is initialized with a set of assemblers. Each assembler has its own parameters but the only one that is required is the `accountToken` parameter on the `DataAssembler`.
 
-<p class="read-more">
-    {% include icons/book.svg %}
-    You can learn more about assemblers and their parameters in the <a href="{{ site.baseurl }}{% link v2/ios/modules/overview.md %}">Modules</a> section.
-</p>
+You can learn more about assemblers and their parameters at [Customizing Services](Customizing-Services).
 
 You can find your `accountToken` token in the Rover <a href="https://app.rover.io/settings">Settings app</a>. Find the token labelled "SDK Token" and click the icon next to it to copy it to your clipboard.
 
-![Settings App]({{ "/assets/v2/ios/installation-initialization/settings-app.jpg" | absolute_url }})
+[[/assets/installation-initialization/settings-app.jpg|Settings App]]
 
 From within your `application(_:didFinishLaunchingWithOptions:)` method call the `Rover.initialize(assemblers:)` method passing in the assemblers for each of the Rover modules you want to use. Replace `YOUR_SDK_TOKEN` in the below code sample with the token you copied from the Rover Settings app.
 

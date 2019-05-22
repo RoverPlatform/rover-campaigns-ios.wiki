@@ -51,7 +51,7 @@ To support background fetch you need to add the Background Modes key to your `in
 
 Background Modes is the fourth capability in the list. Turn it on and enable Background fetch.
 
-![Xcode Capabilities Tab]({{ "/assets/v2/ios/fetching-data/xcode-capabilities-tab.jpg" | absolute_url }})
+[[/assets/fetching-data/xcode-capabilities-tab.jpg|Xcode Capabilities Tab]]
 
 ### Set the Minimum Fetch Interval
 
@@ -87,7 +87,7 @@ When Rover sends a notification to your app it may include a special flag that t
 
 Under the same Capabilities tab used to enable Background App Refresh, enable the "Remote notifications" feature.
 
-![Remote Notifications]({{ "/assets/v2/ios/fetching-data/remote-notifications.jpg" | absolute_url }})
+[[/assets/fetching-data/remote-notifications.jpg|Remote Notifications]]
 
 ### Perform the Sync
 

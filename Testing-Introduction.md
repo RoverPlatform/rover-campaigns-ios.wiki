@@ -50,7 +50,7 @@ Proxy", and finally select "Manual".
 Then, enter your workstation's local IP and the port `8888`, which is what
 Charles listens on by default.
 
-![Enable Charles CA]({{"/assets/v2/ios/testing/enter-proxy.png" | absolute_url}})
+[[/assets/testing/enter-proxy.png|Enable Charles CA]]
 
 Charles will prompt you to allow connections coming from the device on the first
 connect request made by anything running on the device.
@@ -71,7 +71,7 @@ Navigate back to Settings, select "General", select "About", and select
 "Certificate Trust Settings" all the way down at the bottom.  Ensure the switch
 for your newly installed Charles CA is enabled.
 
-![Enable Charles CA]({{"/assets/v2/ios/testing/enable-ca.png" | absolute_url}})
+[[/assets/testing/enable-ca.png|Enable Charles CA]]
 
 ### Enable SSL Proxying
 
@@ -81,7 +81,7 @@ connections that you configure it to do so for.
 In Charles, under the Proxy menu, select "SSL Proxying Settings".  Add
 `api.rover.io` with port `443` in Charles.  
 
-![Enable Charles CA]({{"/assets/v2/shared/testing/charles-ssl-proxy-settings.png" | absolute_url}})
+[[/assets/testing/charles-ssl-proxy-settings.png|Enable Charles CA]]
 
 <aside class="info">
 Note that if you are using a public wifi in a café or elsewhere, you may find
@@ -94,7 +94,7 @@ devices.  If you have the option, you can try tethering through your test device
 Launch your app on the test device, and you should presently see a request to
 the Rover API get captured:
 
-![Charles Example Traffic]({{"/assets/v2/shared/testing/charles-example-traffic.png" | absolute_url}})
+[[/assets/testing/charles-example-traffic.png|Charles Example Traffic]]
 
 ---
 

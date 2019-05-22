@@ -6,9 +6,9 @@ An example of a universal Experience URL might look like <nobr><code>https://mya
 
 ## Initialize Rover
 
-Similar to the URL scheme used by <a href="{{ site.baseurl }}{% link v2/ios/deep-links.md %}">Deep Links</a>, each Rover account has a unique domain that is used to construct Rover universal links. You can find the domain assigned to your Rover account in the [Rover Settings](https://app.rover.io/settings) app next to the URL scheme.
+Similar to the URL scheme used by [Deep Links], each Rover account has a unique domain that is used to construct Rover universal links. You can find the domain assigned to your Rover account in the [Rover Settings](https://app.rover.io/settings) app next to the URL scheme.
 
-![Settings App]({{ "/assets/v2/ios/universal-links/settings-app.jpg" | absolute_url }})
+[[/assets/universal-links/settings-app.jpg|Settings App]]
 
 Also similar to Deep Links, the Rover SDK needs to know the domain associated with your account. When you initialize Rover, set the `associatedDomains` property of the `UIAssembler` to include the domain found in the Settings app.
 
@@ -30,11 +30,11 @@ Rover.initialize(assemblers: [
 
 In order for the domain assigned to your Rover account to be associated with your app, you need to add the Associated Domains feature to your App ID and add your Rover domain to the list of associated domains in the entitlement. This can be done directly from within Xcode. Open your Xcode project or workspace and select your app from the Project Navigator. Then select your app's _target_ and the "Capabilities" tab.
 
-![Xcode Capabilities Tab]({{ "/assets/v2/ios/universal-links/xcode-capabilities-tab.jpg" | absolute_url }})
+[[/assets/universal-links/xcode-capabilities-tab.jpg|Xcode Capabilities Tab]]
 
 Third from the top you will find the Associated Domains capability. Enable it and add your Rover domain prefixed with `applinks:` to the list of associated domains.
 
-![applinks]({{ "/assets/v2/ios/universal-links/applinks.jpg" | absolute_url }})
+[[/assets/universal-links/applinks.jpg|applinks]]
 
 ---
 
@@ -42,42 +42,40 @@ Third from the top you will find the Associated Domains capability. Enable it an
 
 Before iOS will open URLs with an associated domain, it needs to verify permssion from the domain owner. It does by checking for the presence of a special file named `apple-app-site-association` uploaded to the domain's web server. Rover will create this file for you and serve it at your associated domain but you need to provide your App ID Prefix and App Store ID which is used in the file's contents.
 
-<p class="read-more">
-    {% include icons/book.svg %}
-    To learn more about site association read the <a href="https://developer.apple.com/library/archive/documentation/General/Conceptual/AppSearch/UniversalLinks.html?utm_source=revxblog">Support Universal Links</a> guide on Apple's Developer Center.
-</p>
+**Note:** To learn more about site association read the <a href="https://developer.apple.com/library/archive/documentation/General/Conceptual/AppSearch/UniversalLinks.html?utm_source=revxblog">Support Universal Links</a> guide on Apple's Developer Center.
+
 
 ### App ID Prefix
 
 To find your App ID Prefix, sign-in to the [Apple Developer Centre](https://developer.apple.com/account/) and click on "Certificates, Identifiers & Profiles".
 
-![Developer Portal]({{ "/assets/v2/ios/universal-links/developer-portal.jpg" | absolute_url }})
+[[/assets/universal-links/developer-portal.jpg|Developer Portal]]
 
 Click on "App IDs" in the sidebar, and find your App ID in the list.
 
-![App IDs]({{ "/assets/v2/ios/universal-links/app-ids.jpg" | absolute_url }})
+[[/assets/universal-links/app-ids.jpgrl|App IDs]]
 
 Click on your App ID and you will see a value labelled "Prefix".
 
-![Prefix]({{ "/assets/v2/ios/universal-links/prefix.jpg" | absolute_url }})
+[[/assets/universal-links/prefix.jpg|Prefix]]
 
 ### App Store ID
 
 To find your App Store ID visit the [iTunes Link Maker](https://linkmaker.itunes.apple.com/en-us). Select the appropriate country and change the media type to "iOS Apps". Now type the name of your app in the search field and submit.
 
-![Link Maker]({{ "/assets/v2/ios/universal-links/link-maker.jpg" | absolute_url }})
+[[/assets/universal-links/link-maker.jpg|Link Maker]]
 
 In the results, click on your app and you will see a "Direct Link" on the bottom of the page. Your App Store ID is the nine-digit number in between `id` and `?mt`.
 
-![App Store ID]({{ "/assets/v2/ios/universal-links/app-store-id.jpg" | absolute_url }})
+[[/assets/universal-links/app-store-id.jpg|App Store ID]]
 
 ### iOS Settings
 
 Visit the [iOS Settings](https://app.rover.io/settings/ios) page of the Rover Settings app. Beside the "Universal Links" heading, click the plus (+) icon and enter your App ID Prefix and App Store ID.
 
-![Enter Settings]({{ "/assets/v2/ios/universal-links/enter-settings.jpg" | absolute_url }})
+[[/assets/universal-links/enter-settings.jpg|Enter Settings]]
 
-<aside class="info">If you've already setup APNS, the Bundle Identifier field will be filled in for you. If not, you will need to fill that field in as well.</aside>
+**Note:** If you've already setup APNS, the Bundle Identifier field will be filled in for you. If not, you will need to fill that field in as well.
 
 Save the form and verify the `apple-app-site-association` file is available in the `.well-known` directory of your Rover associated domain. 
 
@@ -95,4 +93,4 @@ func application(_ application: UIApplication, continue userActivity: NSUserActi
 }
 ```
 
-<aside class="important">Universal Links are notoriously difficult to test. iOS will only verify the associated domain when a "production" release of your app is installed. Until that happens your Rover domain will not be associated with your app and Universal Links will not function. TestFlight does count as a "production" release and deploying a build through TestFlight may be a viable workaround.</aside>
+**Important:** Universal Links are notoriously difficult to test. iOS will only verify the associated domain when a "production" release of your app is installed. Until that happens your Rover domain will not be associated with your app and Universal Links will not function. TestFlight does count as a "production" release and deploying a build through TestFlight may be a viable workaround.

@@ -6,11 +6,11 @@ This guide walks you through setting up the Rover SDK in your app to enable push
 
 The first step is to add the Push Notifications feature to your App ID and the Push Notifications entitlement to your app. This is done from within Xcode. Open your Xcode project or workspace and select your app from the Project navigator. Then select your app's _target_ and the "Capabilities" tab.
 
-![Xcode Capabilities Tab]({{ "/assets/v2/ios/push-notifications/xcode-capabilities-tab.jpg" | absolute_url }})
+[[/assets/push-notifications/xcode-capabilities-tab.jpg|Xcode Capabilities Tab]]
 
 Scroll down to the bottom of the list. Find the Push Notifications capability and enable it. After a brief wait, you should see two confirmation checkmarks.
 
-![Enable Push Notifications Capability]({{ "/assets/v2/ios/push-notifications/enable-push-notifications-capability.jpg" | absolute_url }})
+[[/assets/push-notifications/enable-push-notifications-capability.jpg|Enable Push Notifications Capability]]
 
 ---
 
@@ -51,11 +51,9 @@ The above sample code intentionally _force unwraps_ the `Rover.shared` singleton
 
 If you have taken the recommended approach of initializing the Rover SDK in your `application(_:didFinishLaunchingWithOptions:)` method then the `Rover.shared` singleton will always be initialized before the `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` method is called. If `Rover.shared` is `nil` at this point then something has gone wrong. We recommend adopting the "crash early" approach by force-unwrapping the `Rover.shared` singleton to identify problems as soon as possible.
 
-See the <a href="{{ site.baseurl }}{% link v2/ios/installation-initialization.md %}">Installation and Initialization</a> guide for more information on initialization.
+See the [Installation and Initialization](Installation-and-Initialization) guide for more information on initialization.
 
-<aside class="advanced">
-    If your application can not initialize Rover in your <code>AppDelegate</code>'s <code>application(_:didFinishLaunchingWithOptions:)</code> method then you will need to do some extra work to ensure you do not miss the opportunity to capture the device's token. See the <a href="#">Asynchronous Initialization</a> guide in the Advanced section.
-</aside>
+**Note:** If your application can not initialize Rover in your `AppDelegate`'s `application(_:didFinishLaunchingWithOptions:)` method then you will need to do some extra work to ensure you do not miss the opportunity to capture the device's token.
 
 ---
 
@@ -161,31 +159,31 @@ If you wish to take advantage of either of these features you will need to add `
 
 Select your project in the Xcode Project navigator then click the plus (+) icon at the bottom of the target list to add a new target.
 
-![New Target]({{ "/assets/v2/ios/push-notifications/new-target.jpg" | absolute_url }})
+[[/assets/push-notifications/new-target.jpg|New Target]]
 
 In the resulting modal type "service" into the search field to select the Notification Service Extension and then click Next.
 
-![Service Extension]({{ "/assets/v2/ios/push-notifications/service-extension.jpg" | absolute_url }})
+[[/assets/push-notifications/service-extension.jpg|Service Extension]]
 
 Name the new target NotificationService and click "Finish".
 
-![Service Name]({{ "/assets/v2/ios/push-notifications/service-name.jpg" | absolute_url }})
+[[/assets/push-notifications/service-name.jpg|Service Name]]
 
 If you see a prompt asking you to activate the scheme click Cancel. This ensures Xcode will continue debugging your app instead of just the notification service extension.
 
-![Activate Scheme]({{ "/assets/v2/ios/push-notifications/activate-scheme.jpg" | absolute_url }})
+[[/assets/push-notifications/activate-scheme.jpg|Activate Scheme]]
 
 Select your app target (not your extension) from the list of targets, choose the Capabilities tab and turn on App Groups.
 
-![App Groups]({{ "/assets/v2/ios/push-notifications/app-groups.jpg" | absolute_url }})
+[[/assets/push-notifications/app-groups.jpg|App Groups]]
 
 Name your app group by prepending "group." to your bundle identifier. E.g. "group.com.example.My-App.
 
-![Container Name]({{ "/assets/v2/ios/push-notifications/container-name.jpg" | absolute_url }})
+[[/assets/push-notifications/container-name.jpg|Container Name]]
 
 Finally select your extension target in the list of targets. You should see the same group you added to your app in the list of available App Groups. You may need to click the refresh icon for it to show up. Enable the app group for your extension.
 
-![Container Name]({{ "/assets/v2/ios/push-notifications/enable-group-in-extension.jpg" | absolute_url }})
+[[/assets/push-notifications/enable-group-in-extension.jpg|Container Name]]
 
 ### RoverAppExtensions
 

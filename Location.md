@@ -21,17 +21,15 @@ To use Rover's location features you need to add three specific keys to your app
 
 Select your app's `info.plist` from the project navigator and click the plus (+) icon next to "Information Property List" to add a new property. Start typing "Privacy - Location", arrow-key down to "Privacy - Location When In Use Usage Description" and press return when it is highlighted.
 
-![info.plist]({{ "/assets/v2/ios/location/info-plist.jpg" | absolute_url }})
+[[/assets/location/info-plist.jpg|info.plist]]
 
 In the value column enter a message that explains to your users how your app can provide a better user experience if they grant access to their location. For example, "MyApp uses your location to...".
 
 Repeat this process for the "Privacy - Location Always and When In Use Usage Description" and the "Privacy - Location Always Usage Description" keys. You should now have a total of three location entries added to your `info.plist` file.
 
-![info.plist]({{ "/assets/v2/ios/location/three-location-entries.jpg" | absolute_url }})
+[[/assets/location/three-location-entries.jpg|info.plist]]
 
-<aside class="info">
-    The "Privacy - Location Always Usage Description" is only used by iOS 10. If your app only supports 11+ you can omit this key.
-</aside>
+**Note:** The "Privacy - Location Always Usage Description" is only used by iOS 10. If your app only supports 11+ you can omit this key.
 
 ## Requesting Authorization
 
@@ -161,7 +159,7 @@ extension AppDelegate: CLLocationManagerDelegate {
 
 ### Initial Location Update
 
-Every time the `RegionManager`'s `updateLocation(manager:)` method is called the `RegionManager` will fetch the geofences and beacons from disk that were synced by the `SyncCoordinator` and start monitoring for the 20 the user is most likely to encounter. For this reason, it is a good idea to call the `updateLocation(manager:)` when your app performs its initial sync. If you correctly setup the `SyncCoordinator` as described in the <a href="{{ site.baseurl }}{% link v2/ios/syncing-data.md %}">`Syncing Data`</a> guide, you should have a line that looks like this somewhere in your app delegate:
+Every time the `RegionManager`'s `updateLocation(manager:)` method is called the `RegionManager` will fetch the geofences and beacons from disk that were synced by the `SyncCoordinator` and start monitoring for the 20 the user is most likely to encounter. For this reason, it is a good idea to call the `updateLocation(manager:)` when your app performs its initial sync. If you correctly setup the `SyncCoordinator` as described in the [Syncing Data](Syncing-Data) guide, you should have a line that looks like this somewhere in your app delegate:
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
