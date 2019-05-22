@@ -34,7 +34,7 @@ In order for iOS to associate Rover deep link URLs with your app, you must add y
 
 Select your app's `info.plist` from the project navigator and click the plus (+) icon next to "Information Property List" to add a new property. Start typing "URL types" and press return (twice) when the proper suggestion is highlighted.
 
-![info.plist]({{ "/assets/v2/ios/deep-links/info-plist.jpg" | absolute_url }})
+[[/assets/deep-links/info-plist.jpg|info.plist]]
 
 Now click the triangle icon beside the "URL types" property you just created to expand the array. Click the same triangle icon next to "Item 0" to expose the "URL identifier" property. In the value column enter a unique name for your scheme. A suggested convention is to append "rover" to the reverse of your domain. E.g. "com.example.rover".
 
