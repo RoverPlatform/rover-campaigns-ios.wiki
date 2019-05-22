@@ -1,27 +1,3 @@
----
-title: Universal Links
-permalink: /v2/ios/universal-links/
-layout: guide
-version: v2
-category: ios
-required_modules:
-  - RoverFoundation
-  - RoverData
-  - RoverUI
-  - RoverExperiences
-tertiary_navigation:
-  - name: Initialize Rover
-    anchor: initialize-rover
-  - name: Prepare Your App
-    anchor: prepare-your-app
-  - name: Site Association
-    anchor: site-association
-  - name: Handling Universal Links
-    anchor: handling-universal-links
----
-
-# Universal Links
-
 [Universal Links](https://developer.apple.com/ios/universal-links/) is a feature of iOS that allows seamless linking of content that can be accessed through both a browser and within your app. Rover supports Universal Links for presenting Experiences. 
 
 An example of a universal Experience URL might look like <nobr><code>https://myapp.rover.io/my-great-experience</code></nobr>. When a user opens this URL on a mobile device it will present the Experience directly in your app. If the user doesn't have your app installed it will fall-back to viewing the web-based version of the Experience in the browser.

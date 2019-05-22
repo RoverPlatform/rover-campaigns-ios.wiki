@@ -1,16 +1,3 @@
----
-title: User Info
-permalink: /v2/ios/user-info/
-layout: guide
-version: v2
-category: ios
-required_modules:
-  - RoverFoundation
-  - RoverData
----
-
-# User Info
-
 Information about the user of your app can be useful for personalization and segmentation. For example, you might want to address push notifications to each user by name or you may want to segment a campaign to only users who have opted-in to receive marketing material. The `UserInfoManager` service provides an API for you to add information about the current user that will be sent to Rover's servers and can be utilized for personalization purposes in the [Campaigns app](https://app.rover.io/campaigns) and segmentation purposes in the [Audience app](https://app.rover.io/audience).
 
 ---

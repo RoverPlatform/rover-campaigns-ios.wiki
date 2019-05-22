@@ -1,20 +1,3 @@
----
-title: APNS Setup
-permalink: /v2/ios/apns-setup/
-layout: guide
-version: v2
-category: ios
-tertiary_navigation: 
-  - name: Create a Certificate
-    anchor: create-a-certificate
-  - name: Export as p12
-    anchor: export-as-p12
-  - name: Upload to Rover
-    anchor: upload-to-rover
----
-
-# APNS Setup
-
 The Rover [Campaigns app](https://app.rover.io/campaigns) uses [APNS](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/APNSOverview.html#//apple_ref/doc/uid/TP40008194-CH8-SW1) to deliver notifications to your app. In order to authorize APNS communication you will need to create an "Apple Push Services" certificate and upload it to Rover.
 
 ---

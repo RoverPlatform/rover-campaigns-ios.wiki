@@ -1,23 +1,3 @@
----
-title: Notification Center
-permalink: /v2/ios/notification-center/
-layout: guide
-version: v2
-category: ios
-required_modules:
-  - RoverFoundation
-  - RoverData
-  - RoverUI
-  - RoverNotifications
-tertiary_navigation:
-  - name: Presenting the Notification Center
-    anchor: presenting-the-notification-center
-  - name: Delivering Notifications
-    anchor: delivering-notifications
----
-
-# Notification Center
-
 A popular feature of modern iOS apps is an in-app "Notification Center". The Notification Center provides the user with an easy way to access the notifications delivered by your app from within your app itself. The Rover SDK provides a turn-key implementation of a Notification Center that you can add to your application with a few simple steps.
 
 ---

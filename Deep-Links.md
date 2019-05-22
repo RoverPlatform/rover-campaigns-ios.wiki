@@ -1,25 +1,3 @@
----
-title: Deep Links
-permalink: /v2/ios/deep-links/
-layout: guide
-version: v2
-category: ios
-required_modules:
-  - RoverFoundation
-  - RoverData
-  - RoverUI
-tertiary_navigation:
-  - name: Initialize Rover
-    anchor: initialize-rover
-  - name: Prepare Your App
-    anchor: prepare-your-app
-  - name: Handling Deep Links
-    anchor: handling-deep-links
-
----
-
-# Deep Links
-
 Many of the resources in the Rover SDK can be navigated to via "deep link". A Rover deep link is comprised of a scheme, a path and optional parameters. An example of a Rover deep link that presents an experience might look like: <nobr><code>rv-myapp://presentExperience?campaignID=xxx</code></nobr>. 
 
 In this example `rv-myapp` is the _scheme_, `presentExperience` is the _path_ and `campaignID=xxx` is a _parameter_. 

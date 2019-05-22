@@ -1,29 +1,3 @@
----
-title: Push Notifications
-permalink: /v2/ios/push-notifications/
-layout: guide
-version: v2
-category: ios
-required_modules:
-    - RoverFoundation
-    - RoverData
-    - RoverUI
-    - RoverNotifications
-tertiary_navigation:
-    - name: Enable Notifications
-      anchor: enable-notifications
-    - name: Device Token
-      anchor: device-token
-    - name: Requesting Authorization
-      anchor: requesting-authorization
-    - name: Handling Notifications
-      anchor: handling-notifications
-    - name: Notification Extension
-      anchor: notification-extension
----
-
-# Push Notifications
-
 This guide walks you through setting up the Rover SDK in your app to enable push notifications.
 
 ---

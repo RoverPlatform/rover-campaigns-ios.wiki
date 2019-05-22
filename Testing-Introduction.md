@@ -1,20 +1,3 @@
----
-title: Introduction
-permalink: /v2/ios/testing/introduction/
-layout: guide
-version: v2
-category: ios
-tertiary_navigation:
-  - name: Introduction
-    anchor: introduction
-  - name: Inspecting HTTP traffic with Charles
-    anchor: inspecting-http-traffic-with-charles
-  - name: Test Push with Rover Campaigns
-    anchor: test-push-with-rover-campaigns
----
-
-# Introduction
-
 It's recommended to perform end-to-end testing of your Rover integration after
 completion of the initial installation and on an ongoing basis after making any
 changes in your app proximate to Rover.
