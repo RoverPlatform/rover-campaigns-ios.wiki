@@ -2,7 +2,6 @@
 
 1. [Installation and Initialization](Home)
 2. [Deep Links](Deep-Links)
-3. [Universal Links](Universal-Links)
 4. [Syncing Data](Syncing-Data)
 5. [Location](Location)
 6. [APNS Setup](APNS-Setup)
