@@ -1,12 +1,12 @@
 # Installation and Initialization
 
-The Rover SDK is a collection of Cocoa Touch Frameworks written in Swift. Instead of a single monolithic framework, the Rover SDK takes a modular approach, allowing you to include only the functionality relevant to your application. The SDK is 100% open-source and available on [GitHub](https://github.com/RoverPlatform/rover-ios).
+The Rover Campaigns SDK is a collection of Cocoa Touch Frameworks written in Swift. Instead of a single monolithic framework, the Rover Campaigns SDK takes a modular approach, allowing you to include only the functionality relevant to your application. The SDK is 100% open-source and available on [GitHub](https://github.com/RoverPlatform/rover-ios).
 
 ---
 
 ## Install the SDK
 
-The recommended way to install the Rover SDK is via [Cocoapods](http://cocoapods.org/).
+The recommended way to install the Rover Campaigns SDK is via [Cocoapods](http://cocoapods.org/).
 
 The Rover [Podspec](https://guides.cocoapods.org/syntax/podspec.html) breaks each of the Rover frameworks out into a separate [Subspec](https://guides.cocoapods.org/syntax/podspec.html#group_subspecs).
 
@@ -41,7 +41,7 @@ end
 
 There are various reasons why you may not want to include all the Rover frameworks in your project. For example, you may wish to omit the `RoverBluetooth` module to avoid your application having a dependency on [CoreBluetooth](https://developer.apple.com/documentation/corebluetooth?changes=_5).
 
-Cocoapods will compile all the subspecs you've included into a single framework named `RoverKit`. This means anywhere you want to use functionality from the Rover SDK you only need a single important statement, regardless of the module the functionality is defined in.
+Cocoapods will compile all the subspecs you've included into a single framework named `RoverKit`. This means anywhere you want to use functionality from the Rover Campaigns SDK you only need a single important statement, regardless of the module the functionality is defined in.
 
 ```swift
 import RoverKit
@@ -49,7 +49,7 @@ import RoverKit
 
 ### Carthage
 
-CocoaPods is the simplest approach to installing the Rover SDK but you can also use [Carthage](https://github.com/Carthage/Carthage).
+CocoaPods is the simplest approach to installing the Rover Campaigns SDK but you can also use [Carthage](https://github.com/Carthage/Carthage).
 
 Add the following entry to your `Cartfile`:
 

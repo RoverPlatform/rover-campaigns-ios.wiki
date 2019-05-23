@@ -10,7 +10,7 @@ Similar to the URL scheme used by [Deep Links], each Rover account has a unique 
 
 [[/assets/universal-links/settings-app.jpg|Settings App]]
 
-Also similar to Deep Links, the Rover SDK needs to know the domain associated with your account. When you initialize Rover, set the `associatedDomains` property of the `UIAssembler` to include the domain found in the Settings app.
+Also similar to Deep Links, the Rover Campaigns SDK needs to know the domain associated with your account. When you initialize Rover, set the `associatedDomains` property of the `UIAssembler` to include the domain found in the Settings app.
 
 ```swift
 Rover.initialize(assemblers: [

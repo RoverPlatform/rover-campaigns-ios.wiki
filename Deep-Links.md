@@ -1,4 +1,4 @@
-Many of the resources in the Rover SDK can be navigated to via "deep link". A Rover deep link is comprised of a scheme, a path and optional parameters. An example of a Rover deep link that presents an experience might look like: <nobr><code>rv-myapp://presentExperience?campaignID=xxx</code></nobr>. 
+Many of the resources in the Rover Campaigns SDK can be navigated to via "deep link". A Rover deep link is comprised of a scheme, a path and optional parameters. An example of a Rover deep link that presents an experience might look like: <nobr><code>rv-myapp://presentExperience?campaignID=xxx</code></nobr>. 
 
 In this example `rv-myapp` is the _scheme_, `presentExperience` is the _path_ and `campaignID=xxx` is a _parameter_. 
 
@@ -12,7 +12,7 @@ Each Rover account has a unique URL scheme that is used to construct Rover deep 
 
 [[/assets/deep-links/settings-app.jpg|Settings App]]
 
-The Rover SDK needs to know the URL scheme associated with your account. When you initialize Rover, set the `urlSchemes` property of the `UIAssembler` to include the URL scheme found in the Settings app.
+The Rover Campaigns SDK needs to know the URL scheme associated with your account. When you initialize Rover, set the `urlSchemes` property of the `UIAssembler` to include the URL scheme found in the Settings app.
 
 ```swift
 Rover.initialize(assemblers: [

@@ -18,7 +18,7 @@ You may only test with a physical iPhone or iPad, not a Simulator.
 
 ## Inspecting HTTP traffic with Charles
 
-Many steps in the test procedure involve validating that the Rover SDK is
+Many steps in the test procedure involve validating that the Rover Campaigns SDK is
 successfully communicating with the Rover cloud services as expected and at the
 right times.
 
@@ -58,7 +58,7 @@ connect request made by anything running on the device.
 ### Trust Charles CA on Device
 
 Then, the next step is to configure HTTPS proxying such that Charles will be
-appear to peer into the otherwise encrypted conversation the Rover SDK will have
+appear to peer into the otherwise encrypted conversation the Rover Campaigns SDK will have
 with the Rover web API.
 
 Visit [`http://chls.pro/ssl`](http://chls.pro/ssl) on the device.  You will be
@@ -100,7 +100,7 @@ the Rover API get captured:
 
 ## Test Push with Rover Campaigns
 
-Much of the Rover SDK's user-facing behaviour is mostly triggered by pushes
+Much of the Rover Campaigns SDK's user-facing behaviour is mostly triggered by pushes
 powered through Rover Campaigns.
 
 Thus, to execute the test steps associated with Push Notifications in the test

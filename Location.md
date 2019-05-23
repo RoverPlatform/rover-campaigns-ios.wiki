@@ -1,4 +1,4 @@
-The Rover SDK facilitates the use of location to trigger or personalize campaigns authored in the [Rover Campaigns](https://app.rover.io/campaigns) app.
+The Rover Campaigns SDK facilitates the use of location to trigger or personalize campaigns authored in the [Rover Campaigns](https://app.rover.io/campaigns) app.
 
 ---
 
@@ -105,7 +105,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 The [Rover Proximity](https://app.rover.io/proximity) app provides a browser interface to manage your beacons and geofences. The `RoverLocation` module uses the `SyncCoordinator` to fetch these objects from Rover's servers and store a copy on disk. Through Rover's sync mechanism the device is always kept up to date with the versions on the server so changes you make in the Proximity app will be propagated to your users. 
 
-The `RoverLocation` module uses the geofences and beacons fetched from the server to determine which ones to monitor for. You may have hundreds or thousands of geofences and beacons in your account but iOS can only monitor for 20 at a time. The Rover SDK handles the heavy lifting for you. Every time the user's location changes the module will calculate the 20 geofences and beacons the user is most likely to encounter and starts monitoring for them. 
+The `RoverLocation` module uses the geofences and beacons fetched from the server to determine which ones to monitor for. You may have hundreds or thousands of geofences and beacons in your account but iOS can only monitor for 20 at a time. The Rover Campaigns SDK handles the heavy lifting for you. Every time the user's location changes the module will calculate the 20 geofences and beacons the user is most likely to encounter and starts monitoring for them. 
 
 This functionality is handled by the Rover `RegionManager`. In order for the `RegionManager` to function, it needs to know every time the user's location changes or the device enters/exits a beacon or geofence region. Now that your app has been authorized to access the user's location data, you can subscribe to be notified of location-related events through the `CLLocationManager`'s delegate. 
 

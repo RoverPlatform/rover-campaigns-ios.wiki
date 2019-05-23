@@ -1,4 +1,4 @@
-In many cases, customizing the behaviour of the Rover SDK will involve either
+In many cases, customizing the behaviour of the Rover Campaigns SDK will involve either
 creating custom implementations of Rover protocols, or perhaps extending and
 overriding existing Rover objects.   Thus, you will need to register your own
 factories into the SDK's built-in dependency injection system to provide them to
@@ -86,7 +86,7 @@ extension AppDelegate: Assembler {
 }
 ```
 
-If a given implementation of that object included with the Rover SDK allows
+If a given implementation of that object included with the Rover Campaigns SDK allows
 itself to be extended, you may override that instead.  Many Rover services are
 resolved through their protocols, though, so in that case you'll want to be
 sure to register your overridden version by the protocol type.
@@ -103,7 +103,7 @@ Assemblers.
 
 ## Deep Dive: The Dependency Injection Framework
 
-The Rover SDK's internal dependency injection system serves to keep track of and
+The Rover Campaigns SDK's internal dependency injection system serves to keep track of and
 construct all of the various components of the SDK, henceforth referred to as
 Services.  Note that Rover refers to all of its internal objects as
 **Services**, be they stateful singletons or stateless transient view models.

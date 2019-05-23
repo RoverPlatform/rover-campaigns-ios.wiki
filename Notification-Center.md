@@ -1,4 +1,4 @@
-A popular feature of modern iOS apps is an in-app "Notification Center". The Notification Center provides the user with an easy way to access the notifications delivered by your app from within your app itself. The Rover SDK provides a turn-key implementation of a Notification Center that you can add to your application with a few simple steps.
+A popular feature of modern iOS apps is an in-app "Notification Center". The Notification Center provides the user with an easy way to access the notifications delivered by your app from within your app itself. The Rover Campaigns SDK provides a turn-key implementation of a Notification Center that you can add to your application with a few simple steps.
 
 ---
 

@@ -1,4 +1,4 @@
-This guide walks you through setting up the Rover SDK in your app to enable push notifications.
+This guide walks you through setting up the Rover Campaigns SDK in your app to enable push notifications.
 
 ---
 
@@ -16,7 +16,7 @@ Scroll down to the bottom of the list. Find the Push Notifications capability an
 
 ## Device Token
 
-Before a user of your app can receive remote notifications, the device must register itself with the [Apple Push Notification Service (APNS)](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/APNSOverview.html#//apple_ref/doc/uid/TP40008194-CH8-SW1). After successful registration, a unique token is returned that can be used to identify the device to APNS. Rover uses this token to send remote notifications to your users through your app. In order to enable this functionality you must perform the steps necessary to register each device with APNS and pass the resulting token to the Rover SDK.
+Before a user of your app can receive remote notifications, the device must register itself with the [Apple Push Notification Service (APNS)](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/APNSOverview.html#//apple_ref/doc/uid/TP40008194-CH8-SW1). After successful registration, a unique token is returned that can be used to identify the device to APNS. Rover uses this token to send remote notifications to your users through your app. In order to enable this functionality you must perform the steps necessary to register each device with APNS and pass the resulting token to the Rover Campaigns SDK.
 
 ### Register with APNS
 
@@ -37,7 +37,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ### Capture the Token
 
-After succesfully registering with APNS your app delegate's [`application(_:didRegisterForRemoteNotificationsWithDeviceToken:)`](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1622958-application) method will be called. The value of the `deviceToken` parameter is the token Rover needs to be able to send remote notifications to the device. To pass the token to the Rover SDK, resolve an instance of `TokenManager` and call its `setToken(_:)` method.
+After succesfully registering with APNS your app delegate's [`application(_:didRegisterForRemoteNotificationsWithDeviceToken:)`](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1622958-application) method will be called. The value of the `deviceToken` parameter is the token Rover needs to be able to send remote notifications to the device. To pass the token to the Rover Campaigns SDK, resolve an instance of `TokenManager` and call its `setToken(_:)` method.
 
 ```swift
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
@@ -49,7 +49,7 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
 
 The above sample code intentionally _force unwraps_ the `Rover.shared` singleton. It is imperative that Rover has been initialized _before_ the `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` method is called otherwise you will have missed the opportunity the capture the device's token.
 
-If you have taken the recommended approach of initializing the Rover SDK in your `application(_:didFinishLaunchingWithOptions:)` method then the `Rover.shared` singleton will always be initialized before the `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` method is called. If `Rover.shared` is `nil` at this point then something has gone wrong. We recommend adopting the "crash early" approach by force-unwrapping the `Rover.shared` singleton to identify problems as soon as possible.
+If you have taken the recommended approach of initializing the Rover Campaigns SDK in your `application(_:didFinishLaunchingWithOptions:)` method then the `Rover.shared` singleton will always be initialized before the `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` method is called. If `Rover.shared` is `nil` at this point then something has gone wrong. We recommend adopting the "crash early" approach by force-unwrapping the `Rover.shared` singleton to identify problems as soon as possible.
 
 See the [Installation and Initialization](Installation-and-Initialization) guide for more information on initialization.
 
@@ -150,7 +150,7 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent noti
 
 ## Notification Extension
 
-The Rover SDK relies on a [`UNNotificationServiceExtension`](https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension) for two features:
+The Rover Campaigns SDK relies on a [`UNNotificationServiceExtension`](https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension) for two features:
 
 1. Adding rich media (images, videos and audio clips) to notifications.
 2. Tracking "influenced opens".
@@ -187,7 +187,7 @@ Finally select your extension target in the list of targets. You should see the 
 
 ### RoverAppExtensions
 
-In addition to the main Rover SDK there is a separate framework called RoverAppExtensions. This framework contains only the app extension API and is therefore safe to use in your newly create extension.
+In addition to the main Rover Campaigns SDK there is a separate framework called RoverAppExtensions. This framework contains only the app extension API and is therefore safe to use in your newly create extension.
 
 If you are using Cocoapods you will need to add a new entry to your `Podfile`:
 
