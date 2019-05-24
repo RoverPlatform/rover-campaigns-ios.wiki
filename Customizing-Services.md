@@ -111,7 +111,7 @@ Services.  Note that Rover refers to all of its internal objects as
 The `Rover.shared` singleton is thusly a Dependency Injection
 **Container**, which globally holds the entire Rover object graph.
 
-Each Rover module (e.g. Foundation, Location, and so on) comes with an
+Each Rover module (e.g. Foundation, Experiences, Location, and so on) comes with an
 **Assembler** that will **register()** into the Container a **Factory** for each
 of the object types they are responsible for, possibly assigning them names to
 disambiguate differently configured variants of the same type.  This is done
