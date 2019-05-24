@@ -2,12 +2,12 @@
 
 1. [Installation and Initialization](Home)
 2. [Deep Links](Deep-Links)
-4. [Syncing Data](Syncing-Data)
-5. [Location](Location)
-6. [APNS Setup](APNS-Setup)
-7. [Push Notifications](Push-Notifications)
-8. [Notification Center](Notification-Center)
-9. [User Info](User-Info)
+3. [Syncing Data](Syncing-Data)
+4. [Location](Location)
+5. [APNS Setup](APNS-Setup)
+6. [Push Notifications](Push-Notifications)
+7. [Notification Center](Notification-Center)
+8. [User Info](User-Info)
 
 # Testing & Validation
 

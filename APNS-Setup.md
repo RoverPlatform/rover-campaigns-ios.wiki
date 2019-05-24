@@ -4,7 +4,7 @@ The Rover [Campaigns app](https://app.rover.io/campaigns) uses [APNS](https://de
 
 ## Create a Certificate
 
-Before you can upload your certificate to Rover you need to create it in the Apple [Developer portal](https://developer.apple.com/account/). Sign-in with your Apple ID and navigate to [Certificates, Identifiers & Profiles](https://developer.apple.com/account/ios/certificate/). Click the plus (+) button at the top of the certificates list.
+Before you can upload your certificate to Rover Campaigns you need to create it in the Apple [Developer portal](https://developer.apple.com/account/). Sign-in with your Apple ID and navigate to [Certificates, Identifiers & Profiles](https://developer.apple.com/account/ios/certificate/). Click the plus (+) button at the top of the certificates list.
 
 [[/assets/apns-setup/certificates-identifiers-profiles.jpg|Certificates, Identifiers & Profiles]]
 

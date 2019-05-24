@@ -1,5 +1,5 @@
 In many cases, customizing the behaviour of the Rover Campaigns SDK will involve either
-creating custom implementations of Rover protocols, or perhaps extending and
+creating custom implementations of Rover Campaigns protocols, or perhaps extending and
 overriding existing Rover objects.   Thus, you will need to register your own
 factories into the SDK's built-in dependency injection system to provide them to
 the rest of Rover.
@@ -9,7 +9,7 @@ for greater details.
 
 ---
 
-## Creating your Custom Implementation of a Rover Service
+## Creating your Custom Implementation of a Service
 
 Start by creating your own implementation of a service from the Rover platform.
 We'll use a hypothetical service here, `RoverReplaceableService`, for
@@ -111,7 +111,7 @@ Services.  Note that Rover refers to all of its internal objects as
 The `Rover.shared` singleton is thusly a Dependency Injection
 **Container**, which globally holds the entire Rover object graph.
 
-Each Rover module (e.g. Foundation, Experiences, Location, and so on) comes with an
+Each Rover module (e.g. Foundation, Location, and so on) comes with an
 **Assembler** that will **register()** into the Container a **Factory** for each
 of the object types they are responsible for, possibly assigning them names to
 disambiguate differently configured variants of the same type.  This is done
