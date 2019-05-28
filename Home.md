@@ -45,10 +45,10 @@ end
 
 There are various reasons why you may not want to include all the Rover frameworks in your project. For example, you may wish to omit the `RoverCampaignsBluetooth` module to avoid your application having a dependency on [CoreBluetooth](https://developer.apple.com/documentation/corebluetooth?changes=_5).
 
-Cocoapods will compile all the subspecs you've included into a single framework named `RoverCampaignsKit`. This means anywhere you want to use functionality from the Rover Campaigns SDK you only need a single important statement, regardless of the module the functionality is defined in.
+Cocoapods will compile all the subspecs you've included into a single framework named `RoverCampaigns`. This means anywhere you want to use functionality from the Rover Campaigns SDK you only need a single important statement, regardless of the module the functionality is defined in.
 
 ```swift
-import RoverCampaignsKit
+import RoverCampaigns
 ```
 
 ### Carthage
