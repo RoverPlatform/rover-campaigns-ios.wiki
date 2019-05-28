@@ -13,7 +13,7 @@ Similar to the URL scheme used by [Deep Links], each Rover account has a unique 
 Also similar to Deep Links, the Rover Campaigns SDK needs to know the domain associated with your account. When you initialize Rover, set the `associatedDomains` property of the `UIAssembler` to include the domain found in the Settings app.
 
 ```swift
-Rover.initialize(assemblers: [
+RoverCampaigns.initialize(assemblers: [
     FoundationAssembler(),
     DataAssembler(accountToken: "YOUR_SDK_TOKEN"),
     UIAssembler(associatedDomains: ["myapp.rover.io"], urlSchemes: ["rv-myapp"]),
@@ -89,7 +89,7 @@ When a user taps a link with a domain that is associated with your app, iOS call
 
 ```swift
 func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
-    return Rover.shared?.resolve(Router.self)?.handle(userActivity) ?? false
+    return RoverCampaigns.shared?.resolve(Router.self)?.handle(userActivity) ?? false
 }
 ```
 

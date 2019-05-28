@@ -4,10 +4,10 @@ The Rover Campaigns SDK facilitates the use of location to trigger or personaliz
 
 ## Initialize Rover
 
-To take advantage of Rover's location features ensure the `LocationAssembler` is added when you initialize Rover. It does not take any arguments.
+To take advantage of Rover's location features ensure the `LocationAssembler` is added when you initialize RoverCampaigns. It does not take any arguments.
 
 ```swift
-Rover.initialize(assemblers: [
+RoverCampaigns.initialize(assemblers: [
     // ...
     LocationAssembler()
 ])
@@ -84,7 +84,7 @@ Extend your app delegate to conform to [`CLLocationManagerDelegate`](https://dev
 ```swift
 extension AppDelegate: CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        Rover.shared?.resolve(RegionManager.self)?.updateLocation(manager: manager)
+        RoverCampaigns.shared?.resolve(RegionManager.self)?.updateLocation(manager: manager)
     }
 }
 ```
@@ -116,9 +116,9 @@ extension AppDelegate: CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
         switch region {
         case let region as CLBeaconRegion:
-            Rover.shared?.resolve(RegionManager.self)?.startRangingBeacons(in: region, manager: manager)
+            RoverCampaigns.shared?.resolve(RegionManager.self)?.startRangingBeacons(in: region, manager: manager)
         case let region as CLCircularRegion:
-            Rover.shared?.resolve(RegionManager.self)?.enterGeofence(region: region)
+            RoverCampaigns.shared?.resolve(RegionManager.self)?.enterGeofence(region: region)
         default:
             break
         }
@@ -127,16 +127,16 @@ extension AppDelegate: CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
         switch region {
         case let region as CLBeaconRegion:
-            Rover.shared?.resolve(RegionManager.self)?.stopRangingBeacons(in: region, manager: manager)
+            RoverCampaigns.shared?.resolve(RegionManager.self)?.stopRangingBeacons(in: region, manager: manager)
         case let region as CLCircularRegion:
-            Rover.shared?.resolve(RegionManager.self)?.exitGeofence(region: region)
+            RoverCampaigns.shared?.resolve(RegionManager.self)?.exitGeofence(region: region)
         default:
             break
         }
     }
     
     func locationManager(_ manager: CLLocationManager, didRangeBeacons beacons: [CLBeacon], in region: CLBeaconRegion) {
-        Rover.shared?.resolve(RegionManager.self)?.updateNearbyBeacons(beacons, in: region, manager: manager)
+        RoverCampaigns.shared?.resolve(RegionManager.self)?.updateNearbyBeacons(beacons, in: region, manager: manager)
     }
 }
 ```
@@ -151,7 +151,7 @@ Additionally, to send location updates to Rover in order to enable location-base
 extension AppDelegate: CLLocationManagerDelegate {
     // ...
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        Rover.shared?.resolve(RegionManager.self)?.updateLocation(manager: manager)
+        RoverCampaigns.shared?.resolve(RegionManager.self)?.updateLocation(manager: manager)
     }
     // ...
 }
@@ -164,7 +164,7 @@ Every time the `RegionManager`'s `updateLocation(manager:)` method is called the
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     // ...
-    Rover.shared?.resolve(SyncCoordinator.self)?.sync()
+    RoverCampaigns.shared?.resolve(SyncCoordinator.self)?.sync()
     // ...
 }
 ```
@@ -174,8 +174,8 @@ Change the call to `sync()` to include a completion block and call the `RegionMa
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     // ...
-    Rover.shared?.resolve(SyncCoordinator.self)?.sync {
-        Rover.shared?.resolve(RegionManager.self)?.updateLocation(manager: self.locationManager)
+    RoverCampaigns.shared?.resolve(SyncCoordinator.self)?.sync {
+        RoverCampaigns.shared?.resolve(RegionManager.self)?.updateLocation(manager: self.locationManager)
     }
     // ...
 }
@@ -188,8 +188,8 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 The `RegionManager` keeps track of the current beacons the user is nearby and the geofences the user is within. You can acccess these from the `currentBeacons` and `currentGeofences` properties.
 
 ```swift
-let nearbyBeacons = Rover.shared?.resolve(RegionManager.self)?.currentBeacons
-let enclosingGeofences = Rover.shared?.resolve(RegionManager.self)?.currentGeofences
+let nearbyBeacons = RoverCampaigns.shared?.resolve(RegionManager.self)?.currentBeacons
+let enclosingGeofences = RoverCampaigns.shared?.resolve(RegionManager.self)?.currentGeofences
 ```
 
 You can also subscribe to be notified whenever these values change by adding observers to the `beaconObservers` and `geofenceObservers` properties.
@@ -202,11 +202,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         //...
-        self.geofenceObserver = Rover.shared?.resolve(RegionManager.self)?.geofenceObservers.add { geofences in
+        self.geofenceObserver = RoverCampaigns.shared?.resolve(RegionManager.self)?.geofenceObservers.add { geofences in
             print("Observed a change in geofences – currently within \(geofences.count) geofence(s)")
         }
 
-        self.beaconObserver = Rover.shared?.resolve(RegionManager.self)?.beaconObservers.add { beacons in
+        self.beaconObserver = RoverCampaigns.shared?.resolve(RegionManager.self)?.beaconObservers.add { beacons in
             print("Observed a change in beacons - currently nearby \(beacons.count) beacon(s)")
         }
         //...

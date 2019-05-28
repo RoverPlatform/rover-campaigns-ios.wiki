@@ -7,7 +7,7 @@ Information about the user of your app can be useful for personalization and seg
 You can set info about the current user on the `UserInfoManager` service using the `update(_:)` method. The `update(_:)` method has a single parameter – a block with a copy of the currently set attributes. The attributes parameter is an [`inout`](https://docs.swift.org/swift-book/LanguageGuide/Functions.html#ID173) parameter so you can make changes to it directly and don’t need to worry about returning a value. The parameter is of type `Attributes` which is similar to a dictionary of type `[String: Any]` but with some restrictions on the values you can assign.
 
 ```swift
-Rover.shared?.resolve(UserInfoManager.self)?.update { attributes in
+RoverCampaigns.shared?.resolve(UserInfoManager.self)?.update { attributes in
     attributes["first_name"] = "Sean"
     attributes["marketing_material_opt_in"] = true
 }
@@ -18,5 +18,5 @@ Rover.shared?.resolve(UserInfoManager.self)?.update { attributes in
 In some cirucmstances you may wish to remove all properties associated with the current user. For example, if your app supports authentication and the user logs-out. To remove all user info call the `clear()` method on the `UserInfoManager`.
 
 ```swift
-Rover.shared?.resolve(UserInfoManager.self)?.clear()
+RoverCampaigns.shared?.resolve(UserInfoManager.self)?.clear()
 ```

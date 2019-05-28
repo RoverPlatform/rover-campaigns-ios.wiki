@@ -9,12 +9,12 @@ There are two places in your app delegate where you want to perform a sync in or
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     // ...
-    Rover.shared?.resolve(SyncCoordinator.self)?.sync()
+    RoverCampaigns.shared?.resolve(SyncCoordinator.self)?.sync()
     return true
 }
 
 func applicationWillEnterForeground(_ application: UIApplication) {
-    Rover.shared?.resolve(SyncCoordinator.self)?.sync()
+    RoverCampaigns.shared?.resolve(SyncCoordinator.self)?.sync()
 }
 
 ```
@@ -53,7 +53,7 @@ The last step is to implement the [`application(_:performFetchWithCompletionHand
 
 ```swift
 func application(_ application: UIApplication, performFetchWithCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-    Rover.shared?.resolve(SyncCoordinator.self)?.sync(completionHandler: completionHandler)
+    RoverCampaigns.shared?.resolve(SyncCoordinator.self)?.sync(completionHandler: completionHandler)
 }
 ```
 
@@ -75,6 +75,6 @@ implement the [`application(_:didReceiveRemoteNotification:fetchCompletionHandle
 
 ```swift
 func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-    Rover.shared?.resolve(SyncCoordinator.self)?.sync(completionHandler: completionHandler)
+    RoverCampaigns.shared?.resolve(SyncCoordinator.self)?.sync(completionHandler: completionHandler)
 }
 ```

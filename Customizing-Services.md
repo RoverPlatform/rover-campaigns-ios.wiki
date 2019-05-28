@@ -38,7 +38,7 @@ which is key for overriding Rover services.
 
 Within your Assembler you'll want to register a **Factory** closure to create an
 instance of your implementation within your custom Assembler (assuming that the
-context of your call to `Rover.initialize()` is in your AppDelegate).
+context of your call to `RoverCampaigns.initialize()` is in your AppDelegate).
 
 ```swift
 // now we'll create an Assembler (that is, a dependency injection module) here
@@ -95,7 +95,7 @@ sure to register your overridden version by the protocol type.
 Any subsequently registered Assemblers override any conflicting registrations
 from prior Assemblers, so for many customizations you can provide your own
 Assembler that contains factories for the types you wish to override to
-<code>Rover.initialize()</code>, as long as you put it in the list after the built-in
+<code>RoverCampaigns.initialize()</code>, as long as you put it in the list after the built-in
 Assemblers.
 </aside>
 
@@ -108,7 +108,7 @@ construct all of the various components of the SDK, henceforth referred to as
 Services.  Note that Rover refers to all of its internal objects as
 **Services**, be they stateful singletons or stateless transient view models.
 
-The `Rover.shared` singleton is thusly a Dependency Injection
+The `RoverCampaigns.shared` singleton is thusly a Dependency Injection
 **Container**, which globally holds the entire Rover object graph.
 
 Each Rover module (e.g. Foundation, Experiences, Location, and so on) comes with an

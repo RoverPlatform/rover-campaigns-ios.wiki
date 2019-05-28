@@ -41,15 +41,15 @@ After succesfully registering with APNS your app delegate's [`application(_:didR
 
 ```swift
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-    Rover.shared!.resolve(TokenManager.self)?.setToken(deviceToken)
+    RoverCampaigns.shared!.resolve(TokenManager.self)?.setToken(deviceToken)
 }
 ```
 
 ### 💥 Crash Early
 
-The above sample code intentionally _force unwraps_ the `Rover.shared` singleton. It is imperative that Rover has been initialized _before_ the `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` method is called otherwise you will have missed the opportunity the capture the device's token.
+The above sample code intentionally _force unwraps_ the `RoverCampaigns.shared` singleton. It is imperative that Rover has been initialized _before_ the `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` method is called otherwise you will have missed the opportunity the capture the device's token.
 
-If you have taken the recommended approach of initializing the Rover Campaigns SDK in your `application(_:didFinishLaunchingWithOptions:)` method then the `Rover.shared` singleton will always be initialized before the `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` method is called. If `Rover.shared` is `nil` at this point then something has gone wrong. We recommend adopting the "crash early" approach by force-unwrapping the `Rover.shared` singleton to identify problems as soon as possible.
+If you have taken the recommended approach of initializing the Rover Campaigns SDK in your `application(_:didFinishLaunchingWithOptions:)` method then the `RoverCampaigns.shared` singleton will always be initialized before the `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` method is called. If `RoverCampaigns.shared` is `nil` at this point then something has gone wrong. We recommend adopting the "crash early" approach by force-unwrapping the `RoverCampaigns.shared` singleton to identify problems as soon as possible.
 
 See the [Installation and Initialization](Installation-and-Initialization) guide for more information on initialization.
 
@@ -126,7 +126,7 @@ In order to execute the expected behavior you must implement the [`userNotificat
 func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
 
     // Resolve the NotificationHandler and execute the intended behavior
-    Rover.shared?.resolve(NotificationHandler.self)?.handle(response, completionHandler: completionHandler)
+    RoverCampaigns.shared?.resolve(NotificationHandler.self)?.handle(response, completionHandler: completionHandler)
 }
 ```
 
@@ -228,7 +228,7 @@ override func didReceive(_ request: UNNotificationRequest, withContentHandler co
 The last step is to update your Rover initialization code to pass the `NotificationAssembler` the name of the app group you just created.
 
 ```swift
-Rover.initialize(assemblers: [
+RoverCampaigns.initialize(assemblers: [
     // ...
     NotificationsAssembler(appGroup: "group.io.rover.inbox")
 ])
