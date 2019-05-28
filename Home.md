@@ -25,7 +25,7 @@ end
 
 If you don't want to include all the core modules or you want to include any of the other modules (e.g. Bluetooth or Ticketmaster) you will need to specify the set of subspecs explicitly.
 
-Includes _all_ Rover modules.
+Include _all_ Rover modules:
 
 ```ruby
 target 'MyAppTarget' do
