@@ -94,7 +94,7 @@ You can find your `accountToken` token in the Rover <a href="https://app.rover.i
 
 [[/assets/installation-initialization/settings-app.jpg|Settings App]]
 
-From within your `application(_:didFinishLaunchingWithOptions:)` method call the `Rover.initialize(assemblers:)` method passing in the assemblers for each of the Rover modules you want to use. Replace `YOUR_SDK_TOKEN` in the below code sample with the token you copied from the Rover Settings app.
+From within your `application(_:didFinishLaunchingWithOptions:)` method call the `RoverCampaigns.initialize(assemblers:)` method passing in the assemblers for each of the Rover modules you want to use. Replace `YOUR_SDK_TOKEN` in the below code sample with the token you copied from the Rover Settings app.
 
 
 ```swift
