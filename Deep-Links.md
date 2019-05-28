@@ -15,7 +15,7 @@ Each Rover account has a unique URL scheme that is used to construct Rover deep 
 The Rover Campaigns SDK needs to know the URL scheme associated with your account. When you initialize Rover, set the `urlSchemes` property of the `UIAssembler` to include the URL scheme found in the Settings app.
 
 ```swift
-Rover.initialize(assemblers: [
+RoverCampaigns.initialize(assemblers: [
     FoundationAssembler(),
     DataAssembler(accountToken: "YOUR_SDK_TOKEN"),
     UIAssembler(urlSchemes: ["rv-myapp"]),
@@ -57,6 +57,6 @@ When a user taps a link with a URL scheme associated with your app, it calls the
 ```swift
 
 func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-    return Rover.shared?.resolve(Router.self)?.handle(url) ?? false
+    return RoverCampaigns.shared?.resolve(Router.self)?.handle(url) ?? false
 }
 ```
