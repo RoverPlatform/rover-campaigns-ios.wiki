@@ -18,3 +18,7 @@
 # Advanced Use Cases
 
 1. [Customizing Services](Customizing-Services)
+
+# Upgrading
+
+* [2.x to 3.x Migration Guide](Migration-Guide-2.x-to-3.x)
