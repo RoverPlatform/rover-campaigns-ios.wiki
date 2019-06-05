@@ -51,33 +51,6 @@ Cocoapods will compile all the subspecs you've included into a single framework 
 import RoverCampaigns
 ```
 
-### Carthage
-
-CocoaPods is the simplest approach to installing the Rover Campaigns SDK but you can also use [Carthage](https://github.com/Carthage/Carthage).
-
-Add the following entry to your `Cartfile`:
-
-```ruby
-github "RoverPlatform/rover-campaigns-ios" ~> 3.0.0
-```
-
-When you run `carthage update` it will compile _all_ the Rover Campaigns modules into individual frameworks and place them in your Carthage/Build directory but you do not have to add them all to your project. You can still select the specific frameworks that are relevant to your application and add them to your project via the [standard Carthage procedure](https://github.com/Carthage/Carthage#if-youre-building-for-ios-tvos-or-watchos).
-
-Because Carthage compiles individual frameworks you need to import the proper Rover module depending on the functionality you need. For example, to access the Rover Campaigns `NotificationHandler` you need to import `RoverCampaignsNotifications`.
-
-An example of importing all Rover modules would look like the following:
-
-```swift
-import RoverCampaignsFoundation
-import RoverCampaignsData
-import RoverCampaignsUI
-import RoverCampaignsNotifications
-import RoverCampaignsLocation
-import RoverCampaignsDebug
-```
-
----
-
 ## Install the Main Rover SDK
 
 Follow the [Installation and Initialization](https://developer.rover.io/v3/ios/) procedure given in main Rover SDK documentation, and carry on to complete the other sections.
