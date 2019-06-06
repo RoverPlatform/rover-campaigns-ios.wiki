@@ -3,7 +3,7 @@
 The Rover SDK has been split into two components: the new version of the Rover
 SDK itself which contains only the Experiences rendering functionality, and the
 new Rover Campaigns SDK which contains the automation and campaigns
-functionality.  The gives you the benefit of being able to upgrade Rover
+functionality. The gives you the benefit of being able to upgrade Rover
 components independently of one another going forward.
 
 # Change Rover Dependencies
@@ -75,13 +75,14 @@ Now you can update the pods from your shell:
 
 Rover Campaigns supports Swift 5 out of the box.
 
-However, if you are held back on an old version of Xcode (and thus the Swift
-toolchain), perhaps because of a Ticketmaster dependency, then you need to
-inform Cocoapods that you want it to install Rover in Swift 4.2 mode instead of
-Swift 5 mode, otherwise you might get `SWIFT_VERSION '5.0' unsupported` errors.
+However, if you are held back on an old version of the Swift toolchain (and thus
+Xcode), perhaps because of a Ticketmaster dependency, then you need to inform
+Cocoapods that you want it to install Rover Campaigns in Swift 4.2 mode instead
+of Swift 5 mode, otherwise you might get `SWIFT_VERSION '5.0' unsupported`
+errors.
 
-In that case you should add the following directive to your Cocoapods `target`
-blocks:
+In that case you should add the following directive to both of your Cocoapods
+`target` blocks:
 
 ```ruby
 target 'MyApp' do
@@ -90,4 +91,97 @@ target 'MyApp' do
 end
 ```
 
-# Update References
+# Update Code References
+
+The bulk of the reamining changes are simple renames and can be handled using
+the batch Search & Replace tool in Xcode, accessible with Shift-⌥-⌘-F.  Note
+that you should select a scope to avoid clobbering things inside the Pods,
+particularly the Rover libraries themselves. Click the scope button (it may show
+"In Workspace" by default), and select your app's Project instead of the entire
+workspace.
+
+## Package Imports
+
+Previously you would have the following import directive in your Swift files:
+
+```swift
+import RoverKit
+```
+
+These should be replaced with:
+
+```swift
+import RoverCampaigns
+```
+
+However, since this migration has involved splitting the SDK in two, you will
+may also need to add `import Rover` in cases where you have used
+Experiences-related types directly. For example, if you have used
+`RoverViewController` (formerly `ExperienceViewController`, see below).
+
+# Type Renames
+
+Several Rover types have been renamed as part of this update.
+
+## Top-Level Container
+
+The top-level `Rover` object has been renamed. The most strategic way to rename
+all the references to it is to Search & Replace it with a `.` affixed to it
+since the cases we want to match are always member dereferences (namely
+`Rover.shared` and `Rover.initialize`).
+
+```swift
+Rover.
+```
+
+These should be replaced with:
+
+```swift
+RoverCampaigns.
+```
+
+# API Changes
+
+## ID Type Removed
+
+There used to be an ID wrapper type. If you are instantiating Rover IDs, for
+example Experiences, they should be replaced by using the string directly. Eg.,
+`ID(rawValue: "my-id")` should become simply `"my-id"`.
+
+## Launching Experiences
+
+The top-level View Controller for rendering experiences has been renamed from
+`ExperienceViewController` to `RoverViewController`. It has also had its API
+simplified and changed somewhat, and you can now also use it directly without
+resolving it through the Rover container.
+
+Currently, you may have something like this for launching a Rover Experience:
+
+```swift
+import RoverKit
+
+let id = ID(rawValue: experienceID)
+let identifier = ExperienceIdentifier.experienceID(id: id)
+let viewController = Rover.shared?.resolve(UIViewController.self, name: "experience", arguments: identifier)
+self.present(viewController!, animated: true, completion: nil)
+```
+
+This should be replaced with:
+
+```swift
+// Note that you will need to import Rover instead of the old RoverKit to use
+// this API, in addition to importing RoverCampaigns if otherwise required in
+// this Swift file.
+import Rover
+
+let roverViewController = RoverViewController()
+roverViewController.loadExperience(id: experienceID)
+self.present(roverViewController, animated: true, completion: nil)
+```
+
+If you programmatically launch an experience with a Campaign ID, you must now
+also always provide the matching Rover Experience ID as well:
+
+```swift
+roverViewController.loadExperience(id: experienceID, campaignID: campaignID)
+```
