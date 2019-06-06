@@ -78,8 +78,10 @@ Rover Campaigns supports Swift 5 out of the box.
 However, if you are held back on an old version of the Swift toolchain (and thus
 Xcode), perhaps because of a Ticketmaster dependency, then you need to inform
 Cocoapods that you want it to install Rover Campaigns in Swift 4.2 mode instead
-of Swift 5 mode, otherwise you might get `SWIFT_VERSION '5.0' unsupported`
-errors.
+of Swift 5 mode. If you don't do this in an Xcode 10.1/Swift 4.2 project, you'll
+end up with a Pods Xcode project being generated that specifies a newer compiler
+than your environment has available, yielding a `SWIFT_VERSION '5.0'
+unsupported` error or similar.
 
 In that case you should add the following directive to both of your Cocoapods
 `target` blocks:
