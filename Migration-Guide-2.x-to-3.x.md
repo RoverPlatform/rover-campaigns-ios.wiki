@@ -3,7 +3,7 @@
 The Rover SDK has been split into two components: the new version of the Rover
 SDK itself which contains only the Experiences rendering functionality, and the
 new Rover Campaigns SDK which contains the automation and campaigns
-functionality. The gives you the benefit of being able to upgrade Rover
+functionality. This gives you the benefit of being able to upgrade Rover
 components independently of one another going forward.
 
 # Change Rover Dependencies
@@ -76,7 +76,7 @@ Now you can update the pods from your shell:
 Rover Campaigns supports Swift 5 out of the box.
 
 However, if you are held back on an old version of the Swift toolchain (and thus
-Xcode), perhaps because of a Ticketmaster dependency, then you need to inform
+Xcode), perhaps because of another binary-only dependency that requires an older ABI, then you need to inform
 Cocoapods that you want it to install Rover Campaigns in Swift 4.2 mode instead
 of Swift 5 mode. If you don't do this in an Xcode 10.1/Swift 4.2 project, you'll
 end up with a Pods Xcode project being generated that specifies a newer compiler
