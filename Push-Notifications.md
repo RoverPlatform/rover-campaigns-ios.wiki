@@ -225,6 +225,8 @@ override func didReceive(_ request: UNNotificationRequest, withContentHandler co
 }
 ```
 
+**Note:** If you would like to get the count of unread Rover notifications currently stored on the device in your Notification Extension `didReceive` as above, the Rover `NotificationExtensionHelper` has it available in the `unreadNotifications` property.
+
 The last step is to update your Rover initialization code to pass the `NotificationAssembler` the name of the app group you just created.
 
 ```swift
