@@ -76,7 +76,7 @@ Firstly, have a look in [NotificationCell.swift](https://github.com/RoverPlatfor
 Define your own Notification Cell class like the following with the changes necessary to suit your product spec:
 ```swift
 public class MyNotificationCell : NotificationCell {
-    // ... override method as you deem fit here.
+    // ... override methods as you deem fit here.
 }
 ```
 
