@@ -64,3 +64,61 @@ When authoring a campaign in the [Rover Campaigns](https://app.rover.io/campaign
 When Notification Center is enabled, the notification delivered by the campaign will be accessible in your app's Notification Center in addition to the system-displayed push notification.
 
 [[/assets/notification-center/preview.jpg|Notification Center Preview]]
+
+---
+
+## Customizing the Notification Center
+
+The Notification Center uses a standard `UITableView` internally.  You can override the Rover Campaigns Notification Center to customize the `UITableViewCell` that is returned in order to customize the appearance of your Notification Center.
+
+Firstly, have a look in [NotificationCell.swift](https://github.com/RoverPlatform/rover-campaigns-ios/blob/master/Sources/Notifications/UI/NotificationCell.swift) to see what your opportunities for overrides are.
+
+Define your own Notification Cell class like the following with the changes necessary to suit your product spec:
+```swift
+public class MyNotificationCell : NotificationCell {
+    // ... override method as you deem fit here.
+}
+```
+
+Then you need to override our Notification Center View Controller class in order to specify the use of your custom Cell:
+```swift
+public class MyCustomNotificationCenterViewController : NotificationCenterViewController {
+    override public func registerReusableViews() {
+        // Rover by default has a UITableViewCell called NotificationCell.  You can replace it here with your own implementation:
+        tableView.register(MyNotificationCell.self, forCellReuseIdentifier: "notification")
+        
+    }
+}
+```
+
+Then define a custom Rover Assembler to wire up your customized Notification Center to the rest of Rover Campaigns:
+```swift
+public struct CustomNotificationCenterAssembler : Assembler {
+    public func assemble(container: Container) {
+        container.register(UIViewController.self, name: "notificationCenter") { resolver in
+            let presentWebsiteActionProvider: NotificationCenterViewController.ActionProvider = { [weak resolver] url in
+                resolver?.resolve(Action.self, name: "presentWebsite", arguments: url)
+            }
+            
+            return NotificationCenterViewController(
+                dispatcher: resolver.resolve(Dispatcher.self)!,
+                eventQueue: resolver.resolve(EventQueue.self)!,
+                imageStore: resolver.resolve(ImageStore.self)!,
+                notificationStore: resolver.resolve(NotificationStore.self)!,
+                router: resolver.resolve(Router.self)!,
+                sessionController: resolver.resolve(SessionController.self)!,
+                syncCoordinator: resolver.resolve(SyncCoordinator.self)!,
+                presentWebsiteActionProvider: presentWebsiteActionProvider
+            )
+        }
+    }
+}
+```
+
+Then include it in your call to `RoverCampaigns.initialize`:
+```swift
+RoverCampaigns.initialize(assemblers: [
+    // ... (the other assemblers go here, as usual).
+    CustomNotificationCenterAssembler() // make sure you put this last in the list!
+])
+```
