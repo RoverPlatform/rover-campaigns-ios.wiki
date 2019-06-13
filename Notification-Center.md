@@ -67,7 +67,7 @@ When Notification Center is enabled, the notification delivered by the campaign 
 
 ---
 
-## Customizing the Notification Center
+## Customizing Display and Layout
 
 The Notification Center uses a standard `UITableView` internally.  You can override the Rover Campaigns Notification Center to customize the `UITableViewCell` that is returned in order to customize the appearance of your Notification Center.
 
