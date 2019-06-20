@@ -119,7 +119,8 @@ import RoverCampaigns
 However, since this migration has involved splitting the SDK in two, you will
 may also need to add `import Rover` in cases where you have used
 Experiences-related types directly. For example, if you directly used
-`ExperienceViewController` (now `RoverViewController`, see below).
+`ExperienceViewController` (now `RoverViewController`, see below), or the
+`Experience` data model, or some other Experience-related concern.
 
 # Type Renames
 
