@@ -21,3 +21,5 @@ XCODE_XCCONFIG_FILE=`pwd`/xcode10_1.xcconfig carthage update --platform ios --ve
 As you can see, it is important that the xcconfig file path be specified with an absolute path, not a relative one.
 
 Note that this is assuming you have Xcode 10.1 set as your default toolchain (either by being the only installed Xcode or by you using `xcode-select` to change it globally).  However, you may also use the `DEVELOPER_DIR` environment variable to specify it for just the single command.
+
+3. Within your project, you will need to differ from the standard Rover installation instructions in that you must import individual Rover Campaigns frameworks (`RoverFoundation`, `RoverData`, `RoverExperiences`, `RoverUI`, etc.) in lieu of a single `RoverCampaigns` import, which is a cocoapods-ism).
