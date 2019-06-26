@@ -2,7 +2,7 @@ If you are using Carthage in lieu of Cocoapods, and you are also stuck behind on
 
 You can use Carthage as you normally would, that is, add the following to your Cartfile:
 
-    github "https://github.com:RoverPlatform/rover-campaigns-ios" ~> 3.0.0
+    github "https://github.com:RoverPlatform/rover-campaigns-ios" ~> 3.0.1
 
 However, you need to do a couple of extra things in order to successfully run `carthage update`.
 
