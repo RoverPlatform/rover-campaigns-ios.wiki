@@ -152,6 +152,11 @@ There used to be an ID wrapper type. If you are instantiating Rover IDs, for
 example Experiences, they should be replaced by using the string directly. Eg.,
 `ID(rawValue: "my-id")` should become simply `"my-id"`.
 
+## AttributeKey and AttributeValue Types Removed
+
+The `AttributeKey` and `AttributeValue` types have been removed.  For setting User Info,
+you can now just build a dictionary directly with your keys and values and eschew the old wrapper types.
+
 ## Launching Experiences
 
 The top-level View Controller for rendering experiences has been renamed from
