@@ -136,7 +136,7 @@ The `NotificationHandler` service in the above code sample inspects the payload 
 
 ### Foreground Notifications
 
-If a notification is received when your app is in the foreground, the default behavior on iOS is to ignore it.  We also want.  Not only do we want to opt-in to displaying notifications when your app is in the foreground, but we also want to insert them directly into the local Rover notification store so they can be made available immediately. Implement the [`userNotificationCenter(_:willPresent:withCompletionHandler:)`](https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/1649518-usernotificationcenter) method in your `UNUserNotificationCenter` delegate, determine if it is a Rover notification and if so insert it into the Store, and finally call the `completionHandler`.
+If a notification is received when your app is in the foreground, the default behavior on iOS is to ignore it. Not only do we want to opt-in to displaying notifications when your app is in the foreground, but we also want to insert them directly into the local Rover notification store so they can be made available immediately. Implement the [`userNotificationCenter(_:willPresent:withCompletionHandler:)`](https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/1649518-usernotificationcenter) method in your `UNUserNotificationCenter` delegate, determine if it is a Rover notification and if so insert it into the Store, and finally call the `completionHandler`.
 
 ```swift
 func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
