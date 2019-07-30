@@ -19,7 +19,7 @@ The simplest approach is to specify `Rover` as a dependency of your app's target
 
 ```ruby
 target 'MyAppTarget' do
-  pod 'RoverCampaigns', '~> 3.0'
+  pod 'RoverCampaigns', '~> 3.3'
 end
 ```
 
