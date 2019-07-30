@@ -19,7 +19,7 @@ class MyViewController: UIViewController {
     @IBAction func presentNotificationCenter(_ sender: Any) {
 
         // Resolve the Notification Center view controller
-        guard let notificationCenter = Rover.shared?.resolve(UIViewController.self, name: "notificationCenter") else {
+        guard let notificationCenter = RoverCampaigns.shared?.resolve(UIViewController.self, name: "notificationCenter") else {
             return
         }
         
