@@ -199,7 +199,7 @@ If you are using Cocoapods you will need to add a new entry to your `Podfile`:
 target 'NotificationService' do
   use_frameworks!
 
-  pod 'RoverAppExtensions', '~> 2.3.0'
+  pod 'RoverAppExtensions', '~> 3.0'
 end
 ```
 
