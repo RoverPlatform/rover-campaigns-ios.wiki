@@ -13,8 +13,6 @@ let placeManager = GMBLPlaceManager()
 placeManager.delegate = self
 self.gimbalPlaceManager = placeManager
 GMBLPlaceManager.startMonitoring()
-        
-return true
 ```
 
 And implement the Gimbal location manager delegate conformance:
