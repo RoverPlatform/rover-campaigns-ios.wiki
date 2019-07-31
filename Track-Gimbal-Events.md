@@ -29,7 +29,6 @@ extension AppDelegate : GMBLPlaceManagerDelegate {
         ]
         let roverEvent = EventInfo(name: "Visit Started", namespace: "gimbal", attributes: Attributes(rawValue: attributes), timestamp: nil)
         RoverCampaigns.shared!.resolve(EventQueue.self)!.addEvent(roverEvent)
-
     }
 }
 ```
