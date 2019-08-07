@@ -78,6 +78,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
         FoundationAssembler(),
         DataAssembler(accountToken: "YOUR_SDK_TOKEN"),
         UIAssembler(),
+        ExperiencesAssembler(),
         NotificationsAssembler(),
         LocationAssembler(),
         DebugAssembler()
