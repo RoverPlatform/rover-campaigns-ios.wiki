@@ -1,10 +1,12 @@
 # Bluetooth Deprecation on iOS 13 and Later
 
-Historically, you may have had the Rover Bluetooth module included in your app.
-However, it introduces a requirement for an additional permission prompt on iOS
-13 and does not add much value (the rarely used `isBluetoothEnabled` field in
-Audience). As such, it should now typically be removed. Note that it is not
-needed for Beacons.
+Historically, you may have had the Rover Bluetooth module included in your app. The purpose of the Rover Bluetooth module is to track whether your users have Bluetooth enabled on their device. This manifests as the `isBluetoothEnabled` column in the Audience app. 
+
+In order for this module to function it depends on the iOS framework: [Core Bluetooth](https://developer.apple.com/documentation/corebluetooth). To date there hasn't been any significant tradeoff to including Core Bluetooth in your app; however this is changing with iOS 13. In the upcoming version of iOS, including Core Bluetooth in your app will trigger the operating system to display a new permission prompt on behalf of your app.
+
+If you are not including Core Bluetooth in your app for any other reason other than to track whether your users have Bluetooth enabled, the presence of this prompt likely does not justify its use. For that reason we are deprecating the Rover Bluetooth module and encourage you to remove it from your app. 
+
+Note that the Rover Bluetooth module is _not_ required for Beacons.
 
 ## Removing the Module
 
