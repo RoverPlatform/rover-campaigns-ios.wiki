@@ -42,13 +42,13 @@ target 'MyAppTarget' do
 end
 ```
 
+**Note:** Historically, you may have had the Rover Bluetooth module present.  It introduces an additional permission prompt on iOS 13, and does not add much value (the rarely used `isBluetoothEnabled` field in Audience), and so it should typically be removed.
+
 Cocoapods will compile all the subspecs you've included into a single framework named `RoverCampaigns`. This means anywhere you want to use functionality from the Rover Campaigns SDK you only need a single important statement, regardless of the module the functionality is defined in.
 
 ```swift
 import RoverCampaigns
 ```
-
-**Note:** Historically, you may have had the Rover Bluetooth module present.  It introduces an additional permission prompt on iOS 13, and does not add much value (the rarely used `isBluetoothEnabled` field in Audience), and so it should typically be removed.
 
 ## Install the Main Rover SDK
 
