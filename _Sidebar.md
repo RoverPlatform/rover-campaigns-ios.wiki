@@ -23,3 +23,4 @@
 # Upgrading
 
 * [2.x to 3.x Migration Guide](Migration-Guide-2.x-to-3.x)
+* [iOS 13 Bluetooth Deprecation](Bluetooth-Deprecation)

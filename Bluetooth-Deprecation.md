@@ -1,4 +1,4 @@
-# Bluetooth Deprecation
+# Bluetooth Deprecation on iOS 13 and Later
 
 Historically, you may have had the Rover Bluetooth module included in your app.
 However, it introduces a requirement for an additional permission prompt on iOS
