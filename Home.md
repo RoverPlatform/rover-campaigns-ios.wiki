@@ -30,7 +30,6 @@ Include _all_ Rover modules:
 ```ruby
 target 'MyAppTarget' do
     pod 'RoverCampaigns/Core',          '~> 3.4'
-    pod 'RoverCampaigns/Bluetooth',     '~> 3.4'
     pod 'RoverCampaigns/Ticketmaster'   '~> 3.4'
 end
 ```
@@ -43,13 +42,13 @@ target 'MyAppTarget' do
 end
 ```
 
-There are various reasons why you may not want to include all the Rover frameworks in your project. For example, you may wish to omit the `RoverCampaignsBluetooth` module to avoid your application having a dependency on [CoreBluetooth](https://developer.apple.com/documentation/corebluetooth?changes=_5).
-
 Cocoapods will compile all the subspecs you've included into a single framework named `RoverCampaigns`. This means anywhere you want to use functionality from the Rover Campaigns SDK you only need a single important statement, regardless of the module the functionality is defined in.
 
 ```swift
 import RoverCampaigns
 ```
+
+**Note:** Historically, you may have had the Rover Bluetooth module present.  It introduces an additional permission prompt on iOS 13, and does not add much value (the rarely used `isBluetoothEnabled` field in Audience), and so it should typically be removed.
 
 ## Install the Main Rover SDK
 
