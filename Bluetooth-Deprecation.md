@@ -12,14 +12,17 @@ First, remove it from your dependencies by removing the following like from
 Podfile (or equivalent for Carthage, etc.):
 
 ```ruby
-pod 'RoverCampaigns/Bluetooth'
+pod 'RoverCampaigns/Bluetooth' # Remove this
 ```
 
 Then remove it from the list of assemblers given to
 `RoverCampaigns.initialize()`:
 
 ```swift
-BluetoothAssembler()
+RoverCampaigns.initialize(assemblers: [
+    //...
+    BluetoothAssembler() // Remove this
+])
 ```
 
 ## Choosing to Keep the Module
