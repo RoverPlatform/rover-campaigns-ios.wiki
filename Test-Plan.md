@@ -88,22 +88,6 @@ traffic and look for a query to Rover’s [GraphQL
 API](https://api.rover.io/graphql) named `Sync`. Put the app in the background
 and open it again. You should see the same call made again.
 
-### 4.2 Background Syncing
-
-Send your device a push notification from a Scheduled Notification campaign from
-the [Rover Campaigns](https://app.rover.io/campaigns) app and ensure the
-“Content Available” option is enabled in the Advanced Settings step. Monitor the
-network traffic from your device using Charles. When the push is received you
-should see a query to Rover’s [GraphQL API](https://api.rover.io/graphql) named
-`Sync`.
-
-<aside class="note">
-Be aware that Apple appears to apply some hysteresis heuristics to Content Available
-pushes: if a one has been delivered recently, then subsequent ones may be ignored.
-So, when performing this test, it is important to be sure that you do it only once,
-otherwise you may find it not working and thus find yourself with a false negative.
-</aside>
-
 ## 5. Events
 ### 5.1 Foreground Flushing
 
