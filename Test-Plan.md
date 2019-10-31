@@ -41,10 +41,6 @@ Visit `rv-my-app://presentNotificationCenter` in Safari. It should prompt to
 open the URL in your app. The app should open and display the Rover Notification
 Center.
 
-### 2.4 Deep Links from a Terminated State
-
-Force-quit the app and try the above tests again. They should function the same as they do with the app in the background.
-
 ---
 
 ## 3. Universal Links
