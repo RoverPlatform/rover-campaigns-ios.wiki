@@ -217,7 +217,12 @@ API](https://api.rover.io/graphql) named `Sync` and ensure that the request
 contains a value for `ticketmasterHostMemberID` or `ticketmasterMemberID`.
 Ensure the HTTP response body includes a value for `data.ticketmaster`.
 
-### 9.2 Ticketmaster Sign Out
+### 9.2 Ticketmaster User Info
+
+Perform an event flush with your device connected to Charles. Assuming [5.2 Background Flushing](#52-background-flushing) is working correctly, the easiest way to perform an event flush is to put your app
+in the background. Watch the network traffic in Charles and look for the `trackEvents` mutation. The JSON payload contains an array of `events`. Inspect one or more of the events and ensure it contains a `device.userInfo.ticketmaster` property. It should contain three values: `ticketmasterID`, `email` and `firstName`.
+
+### 9.3 Ticketmaster Sign Out
 
 After completing step 9.1, verify that the ticketmaster fields disappear from
 subsequent sync requests after signing out of ticketmaster in the app.
