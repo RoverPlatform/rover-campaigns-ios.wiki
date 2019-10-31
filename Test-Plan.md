@@ -35,7 +35,6 @@ the dialog box to find the experience Deep Link.
 Visit the deep link in Safari on the device. It should prompt to open the URL in
 your app. The app should open and display the experience associated with the URL.
 
-
 ### 2.3 Notification Center Deep Link
 
 Visit `rv-my-app://presentNotificationCenter` in Safari. It should prompt to
@@ -45,6 +44,7 @@ Center.
 ### 2.4 Deep Links from a Terminated State
 
 Force-quit the app and try the above tests again. They should function the same as they do with the app in the background.
+
 ---
 
 ## 3. Universal Links
