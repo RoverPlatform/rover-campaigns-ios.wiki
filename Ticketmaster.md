@@ -42,14 +42,12 @@ call `setCredentials` method and passing in values from the `PresenceMember`.
 
 ```swift
 extension MyViewController: PresenceLoginDelegate {
-    func onMemberUpdated(backendName: PresenceLogin.BackendName, member: PresenceMember?) {
-        if let pMember = member {
-            Rover.shared?.resolve(TicketmasterAuthorizer.self)?.setCredentials(
-                id: pMember.id,
-                email: pMember.email,
-                firstName: pMember.firstName
-            )
-        }
+    func onMemberUpdated(backendName: PresenceLogin.BackendName, member: PresenceMember) {
+        RoverCampaigns.shared?.resolve(TicketmasterAuthorizer.self)?.setCredentials(
+            id: member.id,
+            email: member.email,
+            firstName: member.firstName
+        )
     }
 }
 ```
