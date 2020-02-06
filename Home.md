@@ -19,7 +19,7 @@ The simplest approach is to specify `Rover` as a dependency of your app's target
 
 ```ruby
 target 'MyAppTarget' do
-  pod 'RoverCampaigns', '~> 3.4'
+  pod 'RoverCampaigns', '~> 3.6'
 end
 ```
 
@@ -29,8 +29,8 @@ Include _all_ Rover modules:
 
 ```ruby
 target 'MyAppTarget' do
-    pod 'RoverCampaigns/Core',          '~> 3.4'
-    pod 'RoverCampaigns/Ticketmaster'   '~> 3.4'
+    pod 'RoverCampaigns/Core',          '~> 3.6'
+    pod 'RoverCampaigns/Ticketmaster'   '~> 3.6'
 end
 ```
 
@@ -38,7 +38,7 @@ Include _only_ Location:
 
 ```ruby
 target 'MyAppTarget' do
-    pod 'RoverCampaigns/Location',      '~> 3.4'
+    pod 'RoverCampaigns/Location',      '~> 3.6'
 end
 ```
 
