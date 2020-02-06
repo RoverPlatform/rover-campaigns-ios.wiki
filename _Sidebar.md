@@ -9,7 +9,7 @@
 7. [Push Notifications](Push-Notifications)
 8. [Notification Center](Notification-Center)
 9. [User Info](User-Info)
-10. [Events & Analytics](Events-Analytics)
+10. [Events & Analytics](Events-&-Analytics)
 
 # Testing & Validation
 
