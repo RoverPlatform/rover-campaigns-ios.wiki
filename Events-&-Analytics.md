@@ -40,8 +40,8 @@ section with individual views (and corresponding `UIViewController`s) for "Team
 Stats" and "Player Stats" it is conventional to prefix their names with a common
 group name, separated by a slash:
 
-• screenName: "Stats / Player Stats"
-• screenName: "Stats / Team Stats"
+- screenName: "Stats / Player Stats"
+- screenName: "Stats / Team Stats"
 
 This is helpful when viewing screen views in analytics and enables filtering by
 logical groups.
