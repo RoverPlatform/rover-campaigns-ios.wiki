@@ -13,6 +13,8 @@ RoverCampaigns.shared?.resolve(UserInfoManager.self)?.update { attributes in
 }
 ```
 
+Note that while we do persist the User Info settings, we recommend greedily setting them every time on app startup, and not just solely when the user changes a setting.  This helps you to handle cases like app upgrades gracefully.
+
 ## Clearing Properties
 
 In some cirucmstances you may wish to remove all properties associated with the current user. For example, if your app supports authentication and the user logs-out. To remove all user info call the `clear()` method on the `UserInfoManager`.
