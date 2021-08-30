@@ -45,12 +45,14 @@ extension MyViewController: PresenceLoginDelegate {
     func onMemberUpdated(backendName: PresenceLogin.BackendName, member: PresenceMember) {
         RoverCampaigns.shared?.resolve(TicketmasterAuthorizer.self)?.setCredentials(
             id: member.id,
-            email: member.email,
-            firstName: member.firstName
+            email: null,
+            firstName: null
         )
     }
 }
 ```
+
+Note: We no longer recommend setting First Name and email to the values provided by the Presence SDK: these are redacted and are not of use.
 
 Then clear the user's Ticketmaster credentials after a successful sign-out with
 the [Presence
