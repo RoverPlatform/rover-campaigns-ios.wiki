@@ -38,11 +38,10 @@ As an alternative, you can use [Cocoapods](http://cocoapods.org/).
 
 The Rover [Podspec](https://guides.cocoapods.org/syntax/podspec.html) breaks each of the Rover frameworks out into a separate [Subspec](https://guides.cocoapods.org/syntax/podspec.html#group_subspecs).
 
-The simplest approach is to specify `Rover` as a dependency of your app's target which will add all required and optional subspecs to your project.
+The simplest approach is to specify `RoverCampaigns` as a dependency of your app's target which will add all required and optional subspecs to your project.
 
 ```ruby
 target 'MyAppTarget' do
-  pod 'Rover', '~> 3.9.0'
   pod 'RoverCampaigns', '~> 3.7.7'
 end
 ```
