@@ -11,44 +11,52 @@ Campaigns SDK.
 
 ## Install the SDK
 
-The recommended way to install the Rover Campaigns SDK is via [Cocoapods](http://cocoapods.org/).
 
-The Rover Campaigns [Podspec](https://guides.cocoapods.org/syntax/podspec.html) breaks each of the Rover Campaigns frameworks out into a separate [Subspec](https://guides.cocoapods.org/syntax/podspec.html#group_subspecs).
+**Note:** Historically, you may have had the Rover Bluetooth module present.  It introduces an additional permission prompt on iOS 13, and no longer adds much value (the rarely used `isBluetoothEnabled` field in Audience), and so it should typically be removed.  See our [Bluetooth Deprecation](Bluetooth-Deprecation) guide.
 
-The simplest approach is to specify `Rover` as a dependency of your app's target which will add the core modules–Notifications, Location and Debug–to your project.
+## Install the SDK
+
+### SwiftPM
+
+The recommended way to install the Rover Campaigns SDK is via SwiftPM.
+
+In Xcode, in your Project Settings, under Package Dependencies, add a new dependency with the URL of this repository: `https://github.com/roverplatform/rover-campaigns-ios`.
+
+Note that as of Xcode 13, you have to type the repository URL into the search box and press return.
+
+[[/assets/installation-initialization/swiftpm-select-repo.png|SwiftPM Repo Dialog Box]]
+
+Leave the dependency rule at the default, "Up To Next Major Version".  Rover follows the standard semver semantic versioning rules.
+
+Then, in the subsequent dialog box, choose the Package Products (frameworks) you wish to use.
+
+[[/assets/installation-initialization/readme-images/swiftpm-select-targets.png|SwiftPM Target Dialog Box]]
+
+### Cocoapods
+
+As an alternative, you can use [Cocoapods](http://cocoapods.org/).
+
+The Rover [Podspec](https://guides.cocoapods.org/syntax/podspec.html) breaks each of the Rover frameworks out into a separate [Subspec](https://guides.cocoapods.org/syntax/podspec.html#group_subspecs).
+
+The simplest approach is to specify `Rover` as a dependency of your app's target which will add all required and optional subspecs to your project.
 
 ```ruby
 target 'MyAppTarget' do
-  pod 'Rover', '~> 3.8'
-  pod 'RoverCampaigns', '~> 3.7'
+  pod 'RoverCampaigns', '~> 3.7.7'
 end
 ```
 
-If you don't want to include all the core modules or you want to include any of the other modules (e.g. Bluetooth or Ticketmaster) you will need to specify the set of subspecs explicitly.
-
-Include _all_ Rover modules:
+Alternatively you can specify the exact set of subspecs you want to include.
 
 ```ruby
 target 'MyAppTarget' do
-    pod 'RoverCampaigns/Core',          '~> 3.6'
-    pod 'RoverCampaigns/Ticketmaster'   '~> 3.6'
+    pod 'RoverCampaigns/Foundation',    '~> 3.7.7'
+    pod 'RoverCampaigns/Data',          '~> 3.7.7'
+    pod 'RoverCampaigns/UI',            '~> 3.7.7'
+    pod 'RoverCampaigns/Notifications', '~> 3.7.7'
+    pod 'RoverCampaigns/Location',      '~> 3.7.7'
+    pod 'RoverCampaigns/Debug',         '~> 3.7.7'
 end
-```
-
-Include _only_ Location:
-
-```ruby
-target 'MyAppTarget' do
-    pod 'RoverCampaigns/Location',      '~> 3.6'
-end
-```
-
-**Note:** Historically, you may have had the Rover Bluetooth module present.  It introduces an additional permission prompt on iOS 13, and does not add much value (the rarely used `isBluetoothEnabled` field in Audience), and so it should typically be removed.  See our [Bluetooth Deprecation](Bluetooth-Deprecation) guide.
-
-Cocoapods will compile all the subspecs you've included into a single framework named `RoverCampaigns`. This means anywhere you want to use functionality from the Rover Campaigns SDK you only need a single important statement, regardless of the module the functionality is defined in.
-
-```swift
-import RoverCampaigns
 ```
 
 ## Install the Main Rover SDK
