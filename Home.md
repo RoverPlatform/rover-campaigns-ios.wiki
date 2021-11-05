@@ -42,6 +42,7 @@ The simplest approach is to specify `Rover` as a dependency of your app's target
 
 ```ruby
 target 'MyAppTarget' do
+  pod 'Rover', '~> 3.9.0'
   pod 'RoverCampaigns', '~> 3.7.7'
 end
 ```
@@ -58,10 +59,6 @@ target 'MyAppTarget' do
     pod 'RoverCampaigns/Debug',         '~> 3.7.7'
 end
 ```
-
-## Install the Main Rover SDK
-
-Follow the [Installation and Initialization](https://developer.rover.io/v3/ios/) procedure given in main Rover SDK documentation, and carry on to complete the other sections.
 
 ---
 
