@@ -30,7 +30,7 @@ Leave the dependency rule at the default, "Up To Next Major Version".  Rover fol
 
 Then, in the subsequent dialog box, choose the Package Products (frameworks) you wish to use.
 
-[[/assets/installation-initialization/readme-images/swiftpm-select-targets.png|SwiftPM Target Dialog Box]]
+[[/assets/installation-initialization/swiftpm-select-targets.png|SwiftPM Target Dialog Box]]
 
 ### Cocoapods
 
