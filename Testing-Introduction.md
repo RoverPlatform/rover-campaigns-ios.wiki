@@ -120,3 +120,9 @@ section blank to avoid sending the Campaign to live devices. Send the push by
 using the "Send Test" button below. If your device does not appear in the list
 of test devices, try refreshing the page.
 
+---
+
+## Continue with Test Plan
+
+You can now continue with performing the tests themselves: [Test Plan](Test-Plan)
+
