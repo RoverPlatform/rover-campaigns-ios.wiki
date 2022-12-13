@@ -32,35 +32,6 @@ Then, in the subsequent dialog box, choose the Package Products (frameworks) you
 
 [[/assets/installation-initialization/swiftpm-select-targets.png|SwiftPM Target Dialog Box]]
 
-### Cocoapods
-
-As an alternative, you can use [Cocoapods](http://cocoapods.org/).
-
-The Rover [Podspec](https://guides.cocoapods.org/syntax/podspec.html) breaks each of the Rover frameworks out into a separate [Subspec](https://guides.cocoapods.org/syntax/podspec.html#group_subspecs).
-
-The simplest approach is to specify `RoverCampaigns` as a dependency of your app's target which will add all required and optional subspecs to your project.
-
-```ruby
-target 'MyAppTarget' do
-  pod 'RoverCampaigns', '~> 3.7.7'
-end
-```
-
-Alternatively you can specify the exact set of subspecs you want to include.
-
-```ruby
-target 'MyAppTarget' do
-    pod 'RoverCampaigns/Foundation',    '~> 3.7.7'
-    pod 'RoverCampaigns/Data',          '~> 3.7.7'
-    pod 'RoverCampaigns/UI',            '~> 3.7.7'
-    pod 'RoverCampaigns/Notifications', '~> 3.7.7'
-    pod 'RoverCampaigns/Location',      '~> 3.7.7'
-    pod 'RoverCampaigns/Debug',         '~> 3.7.7'
-end
-```
-
----
-
 ## Initialize the Rover Campaigns SDK
 
 The shared Rover Campaigns instance is initialized with a set of assemblers. Each assembler has its own parameters but the only one that is required is the `accountToken` parameter on the `DataAssembler`.
