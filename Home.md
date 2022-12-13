@@ -48,7 +48,7 @@ From within your `application(_:didFinishLaunchingWithOptions:)` method call the
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     // ...
-    // Initialize Rover Campagins with its modules
+    // Initialize Rover Campaigns with its modules
     RoverCampaigns.initialize(assemblers: [
         FoundationAssembler(),
         DataAssembler(accountToken: "YOUR_SDK_TOKEN"),
